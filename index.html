@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glücksrechner – ehrlich rechnen statt hoffen</title>
+<meta name="description" content="Glücksrechner: Wahrscheinlichkeiten für 6aus49 und Eurojackpot ehrlich verstehen. 1.000 Parallelwelten, Tipp-Tagebuch, Rechner. Keine Werbung, keine Datenerhebung.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{--ink:#14213d;--muted:#5b6578;--bg:#f2f4f7;--card:#fff;--line:#e1e5ec;--gold:#f2b705;--good:#1f8a4c}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.top{display:flex;align-items:center;gap:10px;padding:14px 0}
+  .logo{width:36px;height:36px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:800;font-family:"Noto Kufi Arabic",sans-serif}
+  .brand{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.1rem;flex:1}
+  .langs{display:flex;gap:4px}
+  .langs button{font:inherit;font-size:.82rem;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .hero{background:radial-gradient(120% 100% at 100% 0%,#2b4c8c 0%,#14213d 60%,#0d1630 100%);color:#fff;border-radius:28px;padding:40px 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;overflow:hidden;position:relative}
+  .hero h1{font-family:"Noto Kufi Arabic",sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.25;margin:0 0 10px}
+  .hero .tag{color:var(--gold);font-weight:600;font-size:1.1rem;margin:0 0 14px}
+  .hero p{color:#d9e0ec;margin:0 0 18px}
+  .big{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:clamp(1.6rem,4vw,2.3rem);color:var(--gold);direction:ltr;unicode-bidi:isolate}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#3a2c00;font-weight:700;border-radius:14px;padding:13px 20px;text-decoration:none;box-shadow:0 8px 20px rgba(242,183,5,.35)}
+  .cta small{display:block;font-weight:500;font-size:.78rem;opacity:.85}
+  .phone{justify-self:center;width:min(270px,100%);height:auto;border-radius:30px;border:8px solid #0b1224;box-shadow:0 20px 40px rgba(0,0,0,.4);display:block}
+  section{margin:44px 0}
+  h2{font-family:"Noto Kufi Arabic",sans-serif;font-size:1.45rem;margin:0 0 18px}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(20,33,61,.05)}
+  .f b{display:block;font-size:1.02rem;margin-bottom:4px}
+  .f span{color:var(--muted);font-size:.92rem}
+  .shots{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+  .shots img{width:220px;height:auto;flex:none;border-radius:22px;border:6px solid #0b1224;scroll-snap-align:start}
+  .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .t{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line)}
+  .t i{font-style:normal;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good);display:grid;place-items:center;flex:none;font-weight:700}
+  .note{color:var(--muted);font-size:.85rem}
+  footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--ink)}
+  @media (max-width:760px){.hero{grid-template-columns:1fr;padding:30px 20px}.phone{width:220px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="logo" aria-hidden="true">%</span><span class="brand">Glücksrechner</span>
+    <div class="langs" role="group" aria-label="Sprache">
+      <button data-l="de" aria-pressed="true">DE</button><button data-l="ar">AR</button><button data-l="en">EN</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1 data-t="h1">Erst rechnen, dann spielen</h1>
+      <p class="tag" data-t="tag">ehrlich rechnen statt hoffen</p>
+      <p data-t="lead">Deine Chance auf den Jackpot bei 6aus49:</p>
+      <div class="big" data-t="odds">1 : 139.838.160</div>
+      <p style="margin-top:10px" data-t="years">Mit zwei Ziehungen pro Woche bräuchtest du im Schnitt 1.344.598 Jahre für einen einzigen Treffer. Der Glücksrechner zeigt dir, was das wirklich bedeutet.</p>
+      <a class="cta" href="#" aria-disabled="true" onclick="return false"><span><span data-t="cta">Bald bei Google Play</span><small data-t="ctasub">Einmalig 2,99 € · ohne Werbung · ohne Abo</small></span></a>
+    </div>
+    <img class="phone" id="heroShot" src="img/de_1_start.webp" alt="Startseite der App Glücksrechner" width="540" height="960">
+  </div>
+
+  <section>
+    <h2 data-t="whatH">Was der Glücksrechner kann</h2>
+    <div class="features">
+      <div class="f"><b data-t="f1">1.000 Parallelwelten</b><span data-t="f1d">Spiele deinen Tipp 10, 30 oder 70 Jahre lang in 1.000 Welten und sieh, was in jeder passiert wäre.</span></div>
+      <div class="f"><b data-t="f2">Tipp-Tagebuch</b><span data-t="f2d">Trage ein, was du wirklich bezahlt und gewonnen hast – deine echte Bilanz statt der gefühlten.</span></div>
+      <div class="f"><b data-t="f3">Was ist dein Tipp wert?</b><span data-t="f3d">Erwartungswert, Gewinnklassen und Quoten verständlich erklärt.</span></div>
+      <div class="f"><b data-t="f4">Strategien im Test</b><span data-t="f4d">Geburtstage, „heiße“ Zahlen, Muster – mit Millionen Simulationen geprüft.</span></div>
+      <div class="f"><b data-t="f5">Beliebtheit deines Tipps</b><span data-t="f5d">Wählen viele dieselben Zahlen, müsstest du einen Gewinn teilen.</span></div>
+      <div class="f"><b data-t="f6">Budget-Wächter</b><span data-t="f6d">Lege ein Monatsbudget fest und behalte deine Ausgaben im Blick.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="shotsH">So sieht es aus</h2>
+    <div class="shots" id="shots">
+      <img src="img/de_1_start.webp" alt="" width="540" height="960" loading="lazy">
+      <img src="img/de_3_parallelwelten.webp" alt="" width="540" height="960" loading="lazy">
+      <img src="img/de_4_tagebuch.webp" alt="" width="540" height="960" loading="lazy">
+      <img src="img/de_5_rechner.webp" alt="" width="540" height="960" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="trustH">Ehrlich und privat</h2>
+    <div class="trust">
+      <div class="t"><i>✓</i><span data-t="t1">Keine Gewinnversprechen – jede Ziehung ist Zufall.</span></div>
+      <div class="t"><i>✓</i><span data-t="t2">Keine Werbung, kein Konto, kein Tracking.</span></div>
+      <div class="t"><i>✓</i><span data-t="t3">Deine Daten bleiben auf deinem Gerät.</span></div>
+      <div class="t"><i>✓</i><span data-t="t4">5 Sprachen: Deutsch, Arabisch, Englisch, Türkisch, Persisch.</span></div>
+    </div>
+    <p class="note" style="margin-top:16px" data-t="indep">Der Glücksrechner ist ein unabhängiges Informations- und Unterhaltungsangebot, nimmt keine Spielaufträge an und steht in keiner Verbindung zu Lotterieveranstaltern. Glücksspiel ab 18. Hilfe: 0800 1 37 27 00 (kostenlos, anonym) · check-dein-spiel.de</p>
+  </section>
+
+  <footer>
+    © 2026 Glücksrechner ·
+    <a href="rechtliches.html#impressum">Impressum</a> ·
+    <a href="rechtliches.html#datenschutz">Datenschutz</a> ·
+    <a href="rechtliches.html#nutzung">Nutzungsbedingungen</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var T = {
+    ar: { h1: "احسبها قبل أن تلعبها", tag: "احسبها بصدق بدل أن تأمل", lead: "فرصتك في الجائزة الكبرى في 6aus49:",
+      years: "لو لعبت سحبين كل أسبوع، تحتاج في المتوسط 1,344,598 سنة لتصيبها مرة واحدة. Glücksrechner يريك ماذا يعني هذا فعلاً.",
+      odds: "1 : 139,838,160", cta: "قريباً على Google Play", ctasub: "2.99 € مرة واحدة · بلا إعلانات · بلا اشتراك", whatH: "ماذا يقدّم Glücksrechner",
+      f1: "1,000 عالم موازٍ", f1d: "العب تذكرتك 10 أو 30 أو 70 سنة في 1,000 عالم، وانظر ماذا كان سيحدث في كل عالم.",
+      f2: "دفتر تذاكري", f2d: "سجّل ما دفعته وما ربحته فعلاً، وشاهد حسابك الحقيقي لا ما تتذكره.",
+      f3: "كم تساوي تذكرتك؟", f3d: "القيمة المتوقعة وفئات الجوائز والاحتمالات بشرح بسيط.",
+      f4: "الطرق تحت الاختبار", f4d: "أعياد الميلاد، الأرقام «الساخنة»، الأنماط – مختبرة بملايين السحوبات المحاكاة.",
+      f5: "شعبية تذكرتك", f5d: "إذا اختار كثيرون نفس أرقامك، تتقاسم الجائزة معهم.",
+      f6: "حارس الميزانية", f6d: "حدّد ميزانية شهرية وراقب مصاريفك.",
+      shotsH: "هكذا يبدو التطبيق", trustH: "صادق ويحترم خصوصيتك",
+      t1: "لا وعود بالربح – كل سحب عشوائي.", t2: "لا إعلانات، لا حساب، لا تتبّع.", t3: "بياناتك تبقى على جهازك.",
+      t4: "5 لغات: العربية، الألمانية، الإنجليزية، التركية، الفارسية.",
+      indep: "Glücksrechner خدمة مستقلة للمعلومات والترفيه، لا تقبل رهانات ولا علاقة لها بشركات اليانصيب. القمار للبالغين فقط (18+). مساعدة مجانية: 0800 1 37 27 00 · check-dein-spiel.de" },
+    en: { h1: "Do the maths before you play", tag: "honest odds instead of hope", lead: "Your jackpot chance in 6aus49:",
+      years: "Playing two draws a week, you'd need 1,344,598 years on average to hit it once. Glücksrechner shows you what that really means.",
+      odds: "1 : 139,838,160", cta: "Coming soon to Google Play", ctasub: "One-time €2.99 · no ads · no subscription", whatH: "What Glücksrechner does",
+      f1: "1,000 parallel worlds", f1d: "Play your ticket for 10, 30 or 70 years in 1,000 worlds and see what would have happened in each.",
+      f2: "Ticket diary", f2d: "Log what you really paid and won – your real balance, not the one you remember.",
+      f3: "What is your ticket worth?", f3d: "Expected value, prize classes and odds, clearly explained.",
+      f4: "Strategies tested", f4d: "Birthdays, “hot” numbers, patterns – tested with millions of simulations.",
+      f5: "Ticket popularity", f5d: "If many people pick the same numbers, you'd have to share a prize.",
+      f6: "Budget guard", f6d: "Set a monthly budget and keep your spending in view.",
+      shotsH: "How it looks", trustH: "Honest and private",
+      t1: "No promises of winning – every draw is random.", t2: "No ads, no account, no tracking.", t3: "Your data stays on your device.",
+      t4: "5 languages: German, Arabic, English, Turkish, Persian.",
+      indep: "Glücksrechner is an independent information and entertainment service. It accepts no bets and is not affiliated with any lottery operator. Gambling is 18+. Help in Germany: 0800 1 37 27 00 · check-dein-spiel.de" }
+  };
+  var orig = {};
+  document.querySelectorAll("[data-t]").forEach(function (el) { orig[el.dataset.t] = el.textContent; });
+  function setLang(l) {
+    var d = T[l] || {};
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = (l === "de" ? orig : d)[el.dataset.t] || orig[el.dataset.t]; });
+    document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    var p = l === "ar" ? "ar" : "de";
+    document.getElementById("heroShot").src = "img/" + p + "_1_start.webp";
+    var names = ["1_start", "3_parallelwelten", "4_tagebuch", "5_rechner"];
+    document.querySelectorAll("#shots img").forEach(function (im, i) { im.src = "img/" + p + "_" + names[i] + ".webp"; });
+    document.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l ? "true" : "false"); });
+  }
+  document.querySelectorAll(".langs button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.l); }); });
+  var nl = (navigator.language || "de").slice(0, 2);
+  if (nl === "ar" || nl === "en") setLang(nl);
+})();
+</script>
+</body>
+</html>
