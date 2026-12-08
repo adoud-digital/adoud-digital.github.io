@@ -169,7 +169,7 @@
     var d = T[l] || {};
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = (l === "de" ? orig : d)[el.dataset.t] || orig[el.dataset.t]; });
     document.documentElement.lang = l; document.documentElement.dir = (l === "ar" || l === "fa") ? "rtl" : "ltr";
-    var p = (l === "ar" || l === "fa") ? "ar" : "de";
+    var p = l;
     document.getElementById("heroShot").src = "img/" + p + "_1_start.webp";
     var names = ["1_start", "3_parallelwelten", "4_tagebuch", "5_rechner"];
     document.querySelectorAll("#shots img").forEach(function (im, i) { im.src = "img/" + p + "_" + names[i] + ".webp"; });
