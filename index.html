@@ -19,7 +19,7 @@
   .logo{width:36px;height:36px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:800;font-family:"Noto Kufi Arabic",sans-serif}
   .brand{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:1.1rem;flex:1}
   .langs{display:flex;gap:4px}
-  .langs button{font:inherit;font-size:.82rem;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
+  .langs{flex-wrap:wrap;justify-content:flex-end}.langs button{font:inherit;font-size:.82rem;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
   .langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   .hero{background:radial-gradient(120% 100% at 100% 0%,#2b4c8c 0%,#14213d 60%,#0d1630 100%);color:#fff;border-radius:28px;padding:40px 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;overflow:hidden;position:relative}
   .hero h1{font-family:"Noto Kufi Arabic",sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.25;margin:0 0 10px}
@@ -43,7 +43,7 @@
   .note{color:var(--muted);font-size:.85rem}
   footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.85rem}
   footer a{color:var(--ink)}
-  @media (max-width:760px){.hero{grid-template-columns:1fr;padding:30px 20px}.phone{width:220px}}
+  @media (max-width:760px){.langs button{padding:3px 8px;font-size:.75rem}.brand{font-size:.95rem}.hero{grid-template-columns:1fr;padding:30px 20px}.phone{width:220px}}
 </style>
 </head>
 <body>
@@ -51,7 +51,7 @@
   <header class="top">
     <span class="logo" aria-hidden="true">%</span><span class="brand">Glücksrechner</span>
     <div class="langs" role="group" aria-label="Sprache">
-      <button data-l="de" aria-pressed="true">DE</button><button data-l="ar">AR</button><button data-l="en">EN</button>
+      <button data-l="de" aria-pressed="true">DE</button><button data-l="ar">AR</button><button data-l="en">EN</button><button data-l="tr">TR</button><button data-l="fa">FA</button>
     </div>
   </header>
 
@@ -123,6 +123,32 @@
       t1: "لا وعود بالربح – كل سحب عشوائي.", t2: "لا إعلانات، لا حساب، لا تتبّع.", t3: "بياناتك تبقى على جهازك.",
       t4: "5 لغات: العربية، الألمانية، الإنجليزية، التركية، الفارسية.",
       indep: "Glücksrechner خدمة مستقلة للمعلومات والترفيه، لا تقبل رهانات ولا علاقة لها بشركات اليانصيب. القمار للبالغين فقط (18+). مساعدة مجانية: 0800 1 37 27 00 · check-dein-spiel.de" },
+    tr: { h1: "Oynamadan önce hesapla", tag: "umut yerine dürüst hesap", lead: "6aus49'da büyük ikramiye şansın:", odds: "1 : 139.838.160",
+      years: "Haftada iki çekilişle bir kez tutturmak için ortalama 1.344.598 yıl gerekir. Glücksrechner bunun gerçekte ne anlama geldiğini gösterir.",
+      cta: "Yakında Google Play'de", ctasub: "Tek seferlik 2,99 € · reklamsız · abonelik yok", whatH: "Glücksrechner neler yapar",
+      f1: "1.000 paralel dünya", f1d: "Kuponunu 1.000 dünyada 10, 30 veya 70 yıl oyna ve her dünyada ne olacağını gör.",
+      f2: "Kupon defteri", f2d: "Gerçekte ne ödediğini ve ne kazandığını kaydet – hatırladığın değil, gerçek bilançon.",
+      f3: "Kuponun ne kadar değerli?", f3d: "Beklenen değer, ikramiye sınıfları ve olasılıklar anlaşılır şekilde.",
+      f4: "Yöntemler test ediliyor", f4d: "Doğum günleri, “sıcak” sayılar, desenler – milyonlarca simülasyonla test edildi.",
+      f5: "Kuponunun popülerliği", f5d: "Birçok kişi aynı sayıları seçerse ikramiyeyi paylaşırsın.",
+      f6: "Bütçe bekçisi", f6d: "Aylık bir bütçe belirle ve harcamalarını takip et.",
+      shotsH: "Böyle görünüyor", trustH: "Dürüst ve gizliliğe saygılı",
+      t1: "Kazanç vaadi yok – her çekiliş rastgeledir.", t2: "Reklam yok, hesap yok, takip yok.", t3: "Verilerin cihazında kalır.",
+      t4: "5 dil: Almanca, Arapça, İngilizce, Türkçe, Farsça.",
+      indep: "Glücksrechner bağımsız bir bilgi ve eğlence hizmetidir; bahis kabul etmez ve hiçbir piyango kuruluşuyla bağlantısı yoktur. Şans oyunları 18 yaş üstü içindir. Almanya'da ücretsiz yardım: 0800 1 37 27 00 · check-dein-spiel.de" },
+    fa: { h1: "قبل از بازی حساب کن", tag: "حساب صادقانه به‌جای امید", lead: "شانس تو برای جایزه بزرگ در 6aus49:", odds: "1 : 139,838,160",
+      years: "با دو قرعه‌کشی در هفته، به‌طور میانگین 1,344,598 سال لازم است تا یک بار ببری. Glücksrechner نشان می‌دهد این واقعاً یعنی چه.",
+      cta: "به‌زودی در Google Play", ctasub: "یک‌بار 2.99 € · بدون تبلیغ · بدون اشتراک", whatH: "Glücksrechner چه می‌کند",
+      f1: "1,000 دنیای موازی", f1d: "بلیتت را 10، 30 یا 70 سال در 1,000 دنیا بازی کن و ببین در هر دنیا چه می‌شد.",
+      f2: "دفتر بلیت‌ها", f2d: "آنچه واقعاً پرداختی و بردی را ثبت کن – حساب واقعی‌ات، نه آنچه به یاد داری.",
+      f3: "بلیتت چقدر می‌ارزد؟", f3d: "ارزش مورد انتظار، طبقات جایزه و احتمالات با توضیح ساده.",
+      f4: "روش‌ها زیر آزمایش", f4d: "تاریخ تولدها، اعداد «داغ»، الگوها – با میلیون‌ها شبیه‌سازی آزموده شده.",
+      f5: "محبوبیت بلیتت", f5d: "اگر خیلی‌ها همین اعداد را انتخاب کنند، جایزه را تقسیم می‌کنی.",
+      f6: "نگهبان بودجه", f6d: "یک بودجه ماهانه تعیین کن و هزینه‌هایت را زیر نظر بگیر.",
+      shotsH: "این‌طور به نظر می‌رسد", trustH: "صادق و احترام به حریم خصوصی",
+      t1: "بدون وعده برد – هر قرعه‌کشی تصادفی است.", t2: "بدون تبلیغ، بدون حساب، بدون ردیابی.", t3: "داده‌هایت روی دستگاه خودت می‌ماند.",
+      t4: "5 زبان: آلمانی، عربی، انگلیسی، ترکی، فارسی.",
+      indep: "Glücksrechner یک سرویس مستقل اطلاعاتی و سرگرمی است، شرط نمی‌پذیرد و با هیچ برگزارکننده بخت‌آزمایی ارتباطی ندارد. بازی‌های بخت فقط برای بزرگسالان (18+). کمک رایگان در آلمان: 0800 1 37 27 00 · check-dein-spiel.de" },
     en: { h1: "Do the maths before you play", tag: "honest odds instead of hope", lead: "Your jackpot chance in 6aus49:",
       years: "Playing two draws a week, you'd need 1,344,598 years on average to hit it once. Glücksrechner shows you what that really means.",
       odds: "1 : 139,838,160", cta: "Coming soon to Google Play", ctasub: "One-time €2.99 · no ads · no subscription", whatH: "What Glücksrechner does",
@@ -142,8 +168,8 @@
   function setLang(l) {
     var d = T[l] || {};
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = (l === "de" ? orig : d)[el.dataset.t] || orig[el.dataset.t]; });
-    document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
-    var p = l === "ar" ? "ar" : "de";
+    document.documentElement.lang = l; document.documentElement.dir = (l === "ar" || l === "fa") ? "rtl" : "ltr";
+    var p = (l === "ar" || l === "fa") ? "ar" : "de";
     document.getElementById("heroShot").src = "img/" + p + "_1_start.webp";
     var names = ["1_start", "3_parallelwelten", "4_tagebuch", "5_rechner"];
     document.querySelectorAll("#shots img").forEach(function (im, i) { im.src = "img/" + p + "_" + names[i] + ".webp"; });
@@ -151,7 +177,7 @@
   }
   document.querySelectorAll(".langs button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.l); }); });
   var nl = (navigator.language || "de").slice(0, 2);
-  if (nl === "ar" || nl === "en") setLang(nl);
+  if (["ar","en","tr","fa"].indexOf(nl) >= 0) setLang(nl);
 })();
 </script>
 </body>
